@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Quantum VPN | کوانتوم وی‌پی‌ان</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- Top Glass Header -->
+    <header class="top-bar glass">
+      <div class="brand-group">
+        <div class="brand-orb">⚛️</div>
+        <div>
+          <div class="brand-name">کوانتوم وی‌پی‌ان</div>
+          <div id="network-badge" class="brand-sub">در حال اتصال...</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="loyalty-pill" class="pill pill-violet">برنزی</div>
+        <div id="balance-pill" class="pill pill-cyan">۰ تومان</div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="content">
+      <!-- HOME TAB -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="hero-3d glass">
+          <canvas id="quantum-canvas" width="320" height="220"></canvas>
+          <div class="hero-overlay">
+            <div id="hero-status-chip" class="status-chip">⚡ هسته کوانتوم آماده است</div>
+            <h1 id="hero-greeting" class="hero-title">خوش آمدید</h1>
+            <p id="hero-sub" class="hero-desc">نسل جدید اینترنت آزاد؛ پرسرعت، هوشمند و پایدار</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card glass tilt-card" data-nav="subs">
+            <span class="kpi-icon">🛰️</span>
+            <div class="kpi-val" id="kpi-active-subs">۰</div>
+            <div class="kpi-lbl">اشتراک فعال</div>
+          </div>
+          <div class="kpi-card glass tilt-card" data-nav="wallet">
+            <span class="kpi-icon">💎</span>
+            <div class="kpi-val" id="kpi-balance">۰</div>
+            <div class="kpi-lbl">موجودی (تومان)</div>
+          </div>
+          <div class="kpi-card glass tilt-card" data-nav="shop">
+            <span class="kpi-icon">⚡</span>
+            <div class="kpi-val">خرید</div>
+            <div class="kpi-lbl">پلن‌های هوشمند</div>
+          </div>
+        </div>
+
+        <div id="test-account-banner" class="cta-banner glass hidden">
+          <div class="cta-text">
+            <div class="cta-title">🧪 اکانت تست رایگان شما آماده است!</div>
+            <div class="cta-sub">پیش از خرید، سرعت واقعی کوانتوم را رایگان امتحان کنید</div>
+          </div>
+          <button id="btn-claim-test" class="btn btn-success">دریافت تست</button>
+        </div>
+
+        <div class="section-head">
+          <h2>📡 وضعیت زنده اپراتورهای ایران</h2>
+          <button id="btn-refresh-status" class="btn-ghost">🔄</button>
+        </div>
+        <div id="operator-health-list" class="operator-grid"></div>
+      </section>
+
+      <!-- SHOP TAB -->
+      <section id="tab-shop" class="tab-panel">
+        <div class="section-head">
+          <h2>⚡ فروشگاه هوشمند پلن‌ها</h2>
+        </div>
+        <div class="chip-row" id="operator-filter-chips">
+          <button class="chip active" data-op="">همه</button>
+          <button class="chip" data-op="irancell">🟡 ایرانسل</button>
+          <button class="chip" data-op="mci">🔵 همراه اول</button>
+          <button class="chip" data-op="rightel">🟣 رایتل</button>
+          <button class="chip" data-op="adsl">🌐 وای‌فای</button>
+        </div>
+        <div id="plans-list" class="card-stack"></div>
+      </section>
+
+      <!-- SUBSCRIPTIONS TAB -->
+      <section id="tab-subs" class="tab-panel">
+        <div class="section-head">
+          <h2>🛰️ اشتراک‌های من</h2>
+          <div class="seg-control">
+            <button class="seg-btn active" data-subfilter="active">فعال</button>
+            <button class="seg-btn" data-subfilter="expired">منقضی</button>
+          </div>
+        </div>
+        <div id="subs-list" class="card-stack"></div>
+      </section>
+
+      <!-- WALLET & REFERRAL TAB -->
+      <section id="tab-wallet" class="tab-panel">
+        <div class="wallet-hero glass tilt-card">
+          <div class="wallet-top">
+            <span>💎 موجودی کیف پول کوانتوم</span>
+            <span id="wallet-tier-badge" class="pill pill-violet">برنزی</span>
+          </div>
+          <div id="wallet-balance-big" class="wallet-amount">۰ تومان</div>
+          <div class="wallet-actions">
+            <button id="btn-open-topup" class="btn btn-success">💳 شارژ کیف پول</button>
+            <button id="btn-open-gift" class="btn btn-primary">🎁 کد هدیه</button>
+          </div>
+        </div>
+
+        <div class="glass-card glass">
+          <h3>🤝 زیرمجموعه‌گیری و درآمد دائمی</h3>
+          <p class="muted" id="ref-desc">با معرفی دوستانتان پورسانت آنی دریافت کنید.</p>
+          <div class="ref-stats-row">
+            <div><strong id="ref-invited">۰</strong><span>دعوت‌شده</span></div>
+            <div><strong id="ref-orders">۰</strong><span>خرید موفق</span></div>
+            <div><strong id="ref-earned">۰</strong><span>درآمد (تومان)</span></div>
+          </div>
+          <div class="copy-box">
+            <code id="ref-link-code">...</code>
+            <button id="btn-copy-ref" class="btn btn-sm btn-primary">کپی لینک</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>📜 تراکنش‌های اخیر</h2>
+        </div>
+        <div id="wallet-tx-list" class="card-stack"></div>
+      </section>
+
+      <!-- GUIDES & SUPPORT TAB -->
+      <section id="tab-support" class="tab-panel">
+        <div class="section-head">
+          <h2>📘 راهنمای اتصال</h2>
+        </div>
+        <div class="chip-row" id="guide-os-chips">
+          <button class="chip active" data-os="android">🤖 اندروید</button>
+          <button class="chip" data-os="ios">🍎 آیفون</button>
+          <button class="chip" data-os="windows">🪟 ویندوز</button>
+          <button class="chip" data-os="macos">💻 مک</button>
+          <button class="chip" data-os="linux">🐧 لینوکس</button>
+        </div>
+        <div id="guide-card" class="glass-card glass"></div>
+
+        <div class="section-head">
+          <h2>🎧 تیکت‌های پشتیبانی</h2>
+          <button id="btn-new-ticket" class="btn btn-sm btn-success">✉️ تیکت جدید</button>
+        </div>
+        <div id="tickets-list" class="card-stack"></div>
+
+        <div class="glass-card glass">
+          <h3>📜 قوانین و حریم خصوصی</h3>
+          <div id="rules-content" class="muted pre-line"></div>
+        </div>
+      </section>
+
+      <!-- ADMIN TAB (Only visible for admins) -->
+      <section id="tab-admin" class="tab-panel">
+        <div class="section-head">
+          <h2>🛡️ داشبورد مدیریت کوانتوم</h2>
+          <button id="btn-refresh-admin" class="btn-ghost">🔄</button>
+        </div>
+        <div id="admin-kpi-grid" class="kpi-grid"></div>
+
+        <div class="section-head">
+          <h3>💳 فیش‌های کارت‌به‌کارت در انتظار تایید</h3>
+        </div>
+        <div id="admin-pending-payments" class="card-stack"></div>
+
+        <div class="section-head">
+          <h3>🏷️ کدهای تخفیف</h3>
+          <button id="btn-admin-new-disc" class="btn btn-sm btn-primary">➕ کد جدید</button>
+        </div>
+        <div id="admin-discounts-list" class="card-stack"></div>
+
+        <div class="section-head">
+          <h3>🧾 لاگ‌های اخیر سیستم</h3>
+        </div>
+        <div id="admin-logs-list" class="card-stack"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Glass Navigation -->
+    <nav class="bottom-nav glass">
+      <button class="nav-btn active" data-tab="home"><span>⚛️</span><small>خانه</small></button>
+      <button class="nav-btn" data-tab="shop"><span>⚡</span><small>خرید</small></button>
+      <button class="nav-btn" data-tab="subs"><span>🛰️</span><small>اشتراک‌ها</small></button>
+      <button class="nav-btn" data-tab="wallet"><span>💎</span><small>کیف پول</small></button>
+      <button class="nav-btn" data-tab="support"><span>🎧</span><small>پشتیبانی</small></button>
+      <button id="nav-admin-btn" class="nav-btn hidden" data-tab="admin"><span>🛡️</span><small>مدیریت</small></button>
+    </nav>
+  </div>
+
+  <!-- Modal / Bottom Sheet -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-sheet glass">
+      <div class="modal-header">
+        <h3 id="modal-title">...</h3>
+        <button id="modal-close" class="btn-ghost">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/quantum3d.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

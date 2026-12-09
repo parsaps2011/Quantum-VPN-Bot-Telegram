@@ -1,0 +1,157 @@
+# ==============================================================================
+# Quantum VPN — Custom Telegram Emoji Map
+# ==============================================================================
+# How to activate your custom Telegram Premium emoji packs:
+# 1. Send your pack links (e.g. https://t.me/addemoji/YourPackName) or fill
+#    the `id` fields below with each sticker's `custom_emoji_id`.
+# 2. Set CUSTOM_EMOJI_ENABLED=true in .env (requires bot owner to have Telegram
+#    Premium or a Fragment collectible username for Bot API 9.4+ custom emoji).
+# 3. When `id` is null or CUSTOM_EMOJI_ENABLED=false, the bot automatically uses
+#    the Unicode `fallback` cleanly with zero errors.
+# ==============================================================================
+
+packs:
+  operators: ""   # e.g. https://t.me/addemoji/IranOperatorsPack
+  ui_icons: ""    # e.g. https://t.me/addemoji/QuantumUIPack
+  shapes: ""      # e.g. https://t.me/addemoji/GeminiShapesPack
+
+emojis:
+  # --- Iranian Operators ---
+  op_irancell:
+    fallback: "🟡"
+    id: null
+  op_mci:
+    fallback: "🔵"
+    id: null
+  op_rightel:
+    fallback: "🟣"
+    id: null
+  op_shatel:
+    fallback: "🟢"
+    id: null
+  op_adsl:
+    fallback: "🌐"
+    id: null
+
+  # --- Platforms / OS ---
+  os_android:
+    fallback: "🤖"
+    id: null
+  os_ios:
+    fallback: "🍎"
+    id: null
+  os_windows:
+    fallback: "🪟"
+    id: null
+  os_macos:
+    fallback: "💻"
+    id: null
+  os_linux:
+    fallback: "🐧"
+    id: null
+
+  # --- Main Menu & Actions ---
+  ic_quantum:
+    fallback: "⚛️"
+    id: null
+  ic_sparkle:
+    fallback: "✨"
+    id: null
+  ic_buy:
+    fallback: "⚡"
+    id: null
+  ic_services:
+    fallback: "🛰️"
+    id: null
+  ic_test:
+    fallback: "🧪"
+    id: null
+  ic_wallet:
+    fallback: "💎"
+    id: null
+  ic_referral:
+    fallback: "🤝"
+    id: null
+  ic_guide:
+    fallback: "📘"
+    id: null
+  ic_rules:
+    fallback: "📜"
+    id: null
+  ic_account:
+    fallback: "👤"
+    id: null
+  ic_support:
+    fallback: "🎧"
+    id: null
+  ic_admin:
+    fallback: "🛡️"
+    id: null
+  ic_webapp:
+    fallback: "🚀"
+    id: null
+
+  # --- Status & Feedback ---
+  ic_success:
+    fallback: "✅"
+    id: null
+  ic_error:
+    fallback: "❌"
+    id: null
+  ic_warning:
+    fallback: "⚠️"
+    id: null
+  ic_clock:
+    fallback: "⏳"
+    id: null
+  ic_fire:
+    fallback: "🔥"
+    id: null
+  ic_gift:
+    fallback: "🎁"
+    id: null
+  ic_crown:
+    fallback: "👑"
+    id: null
+  ic_diamond:
+    fallback: "💠"
+    id: null
+  ic_rocket:
+    fallback: "🚀"
+    id: null
+  ic_shield:
+    fallback: "🔒"
+    id: null
+  ic_globe:
+    fallback: "🌍"
+    id: null
+  ic_qr:
+    fallback: "📲"
+    id: null
+  ic_link:
+    fallback: "🔗"
+    id: null
+  ic_chart:
+    fallback: "📊"
+    id: null
+  ic_card:
+    fallback: "💳"
+    id: null
+  ic_bank:
+    fallback: "🏦"
+    id: null
+  ic_star:
+    fallback: "⭐"
+    id: null
+  ic_bell:
+    fallback: "🔔"
+    id: null
+  ic_tag:
+    fallback: "🏷️"
+    id: null
+  ic_refresh:
+    fallback: "🔄"
+    id: null
+  ic_back:
+    fallback: "🔙"
+    id: null
