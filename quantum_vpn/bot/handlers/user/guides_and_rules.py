@@ -142,7 +142,7 @@ async def cb_status_page(cb: CallbackQuery, session: AsyncSession) -> None:
     ops = await get_operator_health_summary(session)
 
     srv_lines = [
-        f"• {s.flag} <b>{safe_html(s.name)}</b> — پینگ <code>{to_persian_digits(s.latency_ms)}ms</code> 🟢"
+        f"• 🟢 <b>{safe_html(s.name)}</b> — پینگ <code>{to_persian_digits(s.latency_ms)}ms</code>"
         for s in servers
     ]
     op_lines = [

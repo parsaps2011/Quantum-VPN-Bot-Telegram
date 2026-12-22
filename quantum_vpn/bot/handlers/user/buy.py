@@ -170,6 +170,8 @@ async def _render_checkout_view(
         f"• <b>پلن:</b> {safe_html(plan.title)}\n"
         f"• <b>حجم:</b> {vol} • <b>مدت:</b> {to_persian_digits(plan.days)} روز\n"
         f"• <b>تعداد دستگاه:</b> {to_persian_digits(plan.max_devices)} کاربره\n"
+        f"• <b>لوکیشن:</b> فنلاند 🇫🇮\n"
+        f"• <b>پشتیبانی از هوش مصنوعی (AI):</b> دارد ✅\n"
         f"<i>{safe_html(plan.description)}</i>\n\n"
         f"💰 <b>قیمت پایه:</b> {format_toman(base_price)}\n"
     )

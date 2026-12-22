@@ -12,10 +12,10 @@ from quantum_vpn.core.network_mode import get_current_mode
 from quantum_vpn.db.models import OperatorReport, Plan, Server
 
 OPERATORS: dict[str, dict[str, str]] = {
-    "irancell": {"label": "ایرانسل (MTN Irancell)", "emoji_key": "op_irancell", "tip": "پروتکل VLESS-Reality و WS+TLS با کمترین پینگ"},
-    "mci": {"label": "همراه اول (MCI)", "emoji_key": "op_mci", "tip": "پروتکل VLESS-WS+TLS و سرور هلند با پایداری عالی"},
-    "rightel": {"label": "رایتل (Rightel)", "emoji_key": "op_rightel", "tip": "پروتکل Trojan-gRPC و سرور آلمان"},
-    "adsl": {"label": "مخابرات / شاتل / فیبر نوری", "emoji_key": "op_adsl", "tip": "هر دو سرور آلمان و هلند با حداکثر سرعت"},
+    "irancell": {"label": "ایرانسل (MTN Irancell)", "emoji_key": "op_irancell", "tip": "اتصال پایدار با کمترین پینگ و سرعت عالی"},
+    "mci": {"label": "همراه اول (MCI)", "emoji_key": "op_mci", "tip": "بهینه‌شده برای همراه اول با پایداری بالا"},
+    "rightel": {"label": "رایتل (Rightel)", "emoji_key": "op_rightel", "tip": "اتصال سریع و مطمئن روی شبکه رایتل"},
+    "adsl": {"label": "مخابرات / شاتل / فیبر نوری", "emoji_key": "op_adsl", "tip": "حداکثر سرعت و پایداری روی اینترنت ثابت و وای‌فای"},
 }
 
 

@@ -94,8 +94,11 @@ async def test_card_payment_double_approve_idempotency_and_referral(db_session):
     referrer, _ = await upsert_user(db_session, tg_id=2001, first_name="Referrer")
     buyer, _ = await upsert_user(db_session, tg_id=2002, first_name="Buyer", ref_code_used=referrer.ref_code)
     plans = await list_plans(db_session)
-    assert len(plans) >= 3
+    assert len(plans) == 1
     plan = plans[0]
+    assert plan.days == 30
+    assert plan.traffic_gb == 0
+    assert plan.price == 400_000
 
     # Create discount code with max_uses=1
     await create_discount(
@@ -162,7 +165,7 @@ async def test_gateway_payment_and_renew_expired_subscription(db_session):
     plan = plans[0]
 
     # Top up wallet via gateway
-    topup_order = await create_order(db_session, user_id=user.id, order_type="topup", topup_amount=300_000)
+    topup_order = await create_order(db_session, user_id=user.id, order_type="topup", topup_amount=900_000)
     payment, pay_url = await initiate_gateway_payment(db_session, topup_order.id, user.id)
     assert "mock-pay" in pay_url
 
@@ -173,7 +176,7 @@ async def test_gateway_payment_and_renew_expired_subscription(db_session):
     assert v2.already_processed is True
 
     u = await get_user(db_session, user.id)
-    assert u is not None and u.balance == 300_000
+    assert u is not None and u.balance == 900_000
 
     # Buy subscription with wallet
     buy_order = await create_order(db_session, user_id=user.id, order_type="new", plan_id=plan.id)
@@ -204,7 +207,13 @@ async def test_gateway_payment_and_renew_expired_subscription(db_session):
     await regenerate_subscription_link(db_session, sub, actor_id=user.id)
     assert sub.sub_link != old_link
 
-    # Smart depletion
+    # Smart depletion: unlimited plan returns 0% with no warning
+    pred_unlim = predict_depletion(sub)
+    assert pred_unlim["usage_percent"] == 0
+    assert pred_unlim["warning"] is None
+
+    # Smart depletion on a metered subscription triggers warning at 90%
+    sub.traffic_bytes = 10 * 1024**3
     sub.used_bytes = int(sub.traffic_bytes * 0.9)
     pred = predict_depletion(sub)
     assert pred["usage_percent"] == 90

@@ -40,6 +40,8 @@ class Settings(BaseSettings):
 
     # VPN Panel
     panel_adapter: str = Field(default="mock", alias="PANEL_ADAPTER")
+    aegis_api_url: str = Field(default="", alias="AEGIS_API_URL")
+    aegis_api_key: str = Field(default="", alias="AEGIS_API_KEY")
     cf_panel_1_url: str = Field(default="", alias="CF_PANEL_1_URL")
     cf_panel_1_token: str = Field(default="", alias="CF_PANEL_1_TOKEN")
     cf_panel_2_url: str = Field(default="", alias="CF_PANEL_2_URL")

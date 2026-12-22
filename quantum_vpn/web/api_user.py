@@ -153,8 +153,6 @@ async def api_status(user: User = Depends(get_current_user), session: AsyncSessi
             {
                 "id": s.id,
                 "name": s.name,
-                "location": s.location,
-                "flag": s.flag,
                 "latency_ms": s.latency_ms,
                 "mode": s.mode,
             }

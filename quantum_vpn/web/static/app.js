@@ -190,6 +190,7 @@
       `
       <div class="glass-card glass" style="margin-bottom:12px">
         <div style="font-weight:800;margin-bottom:6px">${esc(plan.title)}</div>
+        <div class="muted" style="margin-bottom:6px">🌍 <b>لوکیشن:</b> فنلاند 🇫🇮 • 🤖 <b>پشتیبانی از هوش مصنوعی (AI):</b> دارد ✅</div>
         <div class="muted">مبلغ پایه: <b>${formatToman(plan.price)}</b> • موجودی کیف پول: <b>${formatToman(state.me.balance)}</b></div>
       </div>
       <input id="chk-discount" class="input" placeholder="کد تخفیف (اختیاری)" />

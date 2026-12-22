@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from quantum_vpn.config import get_settings
+from quantum_vpn.panels.aegis import AegisPanelAdapter
 from quantum_vpn.panels.base import VPNPanelAdapter
 from quantum_vpn.panels.cloudflare_stub import CloudflarePagesPanelAdapter
 from quantum_vpn.panels.mock import MockVPNPanelAdapter
@@ -15,7 +16,13 @@ def get_panel_adapter() -> VPNPanelAdapter:
     if _panel_instance is not None:
         return _panel_instance
     settings = get_settings()
-    if settings.panel_adapter.lower() == "cloudflare":
+    adapter_name = settings.panel_adapter.lower()
+    if adapter_name == "aegis":
+        _panel_instance = AegisPanelAdapter(
+            api_url=settings.aegis_api_url,
+            api_key=settings.aegis_api_key,
+        )
+    elif adapter_name == "cloudflare":
         _panel_instance = CloudflarePagesPanelAdapter(
             panel_1_url=settings.cf_panel_1_url,
             panel_1_token=settings.cf_panel_1_token,
